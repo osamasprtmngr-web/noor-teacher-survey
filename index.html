@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Evaluation Survey — NOOR Institute</title>
+  <!-- Load Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            noor: {
+              coral: '#EB533F',
+              coralDark: '#D63D29',
+              coralLight: '#FF7866',
+              coralSoft: '#FFF2F0',
+              amber: '#F59E0B',
+              amberSoft: '#FEF3C7',
+              ink: '#1E2530',
+              muted: '#64748B',
+              surface: '#FFFDFC',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF9F7;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(235, 83, 63, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(245, 158, 11, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(235, 83, 63, 0.06) 0px, transparent 55%);
+      color: #1E2530;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .option-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#FFF2F0] selection:text-[#EB533F]">
+
+  <!-- Top Progress & Brand Bar -->
+  <div class="sticky top-0 z-30 border-b border-orange-100/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- NOOR Institute Logo Emblem -->
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EB533F] shadow-md shadow-[#EB533F]/25">
+          <svg class="h-7 w-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NOOR Institute Emblem">
+            <line x1="32" y1="6" x2="32" y2="13" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="21" y1="9.5" x2="24.8" y2="15.2" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="43" y1="9.5" x2="39.2" y2="15.2" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="13" y1="17" x2="18.8" y2="20.6" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="51" y1="17" x2="45.2" y2="20.6" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M22.5 27C22.5 21.8 26.8 17.5 32 17.5C37.2 17.5 41.5 21.8 41.5 27" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M12 26.5L32 33.8L52 26.5V48.5L32 56L12 48.5V26.5Z" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round" />
+            <line x1="32" y1="33.8" x2="32" y2="56" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-base font-extrabold tracking-tight text-[#1E2530] sm:text-lg">
+            NOOR <span class="font-bold text-[#EB533F]">Institute</span>
+          </div>
+          <p class="text-xs font-medium text-slate-500">Teacher Evaluation Survey • Student's Perspective</p>
+        </div>
+      </div>
+
+      <!-- Live Completion Pill -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden text-right sm:block">
+          <div id="topProgressLabel" class="text-xs font-extrabold text-[#1E2530]">0 / 25 Answered</div>
+          <div class="text-[11px] font-medium text-slate-400">6 Sections • ~4 minutes</div>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF2F0] text-xs font-black text-[#EB533F] ring-2 ring-[#EB533F]/20" id="topPercentBadge">
+          0%
+        </div>
+      </div>
+    </div>
+    <!-- Thin Animated Progress Line -->
+    <div class="h-1 w-full bg-orange-100/70">
+      <div id="topProgressBar" class="h-full w-0 bg-gradient-to-r from-[#EB533F] via-[#FF7866] to-[#F59E0B] transition-all duration-300"></div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-10">
+
+    <!-- Cheerful Split-Style Brand Hero Banner -->
+    <section class="relative mb-8 overflow-hidden rounded-[32px] border border-[#EB533F]/15 bg-white p-6 shadow-xl shadow-orange-900/5 sm:p-9">
+      <div class="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-[#FFF2F0]"></div>
+      <div class="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-amber-50"></div>
+
+      <div class="relative z-10 flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
+        <div class="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-3xl bg-[#EB533F] p-3 text-white shadow-lg shadow-[#EB533F]/30 sm:h-32 sm:w-32">
+          <svg class="h-14 w-14 sm:h-16 sm:w-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="32" y1="6" x2="32" y2="13" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <line x1="21" y1="9.5" x2="24.8" y2="15.2" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <line x1="43" y1="9.5" x2="39.2" y2="15.2" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <line x1="13" y1="17" x2="18.8" y2="20.6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <line x1="51" y1="17" x2="45.2" y2="20.6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <path d="M22.5 27C22.5 21.8 26.8 17.5 32 17.5C37.2 17.5 41.5 21.8 41.5 27" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <path d="M12 26.5L32 33.8L52 26.5V48.5L32 56L12 48.5V26.5Z" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+            <line x1="32" y1="33.8" x2="32" y2="56" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span class="font-display mt-1 text-lg font-extrabold leading-none tracking-wide">NOOR</span>
+          <span class="text-[10px] font-medium tracking-wider text-white/90">Institute</span>
+        </div>
+
+        <div class="flex-1">
+          <div class="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFF2F0] px-3.5 py-1 text-xs font-extrabold text-[#EB533F]">
+            <span>25 Questions • Student's Perspective</span>
+          </div>
+          <h1 class="font-display text-2xl font-extrabold leading-tight text-[#1E2530] sm:text-3xl">
+            Teacher Evaluation Survey at <span class="text-[#EB533F]">NOOR Institute</span>
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Share your honest evaluation of your teacher's performance, your learning progress, and your overall experience with <strong class="text-[#1E2530]">NOOR Institute</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Section Overview Strip -->
+      <div class="relative z-10 mt-6 flex flex-wrap gap-1.5 rounded-2xl bg-[#FFF9F7] p-2.5 ring-1 ring-orange-100 sm:gap-2 sm:p-3">
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">1. Basic Info</span>
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">2. Teacher Performance</span>
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">3. Progress &amp; Outcomes</span>
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">4. Loyalty &amp; Impression</span>
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">5. Institution Experience</span>
+        <span class="rounded-xl bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs">6. Open Suggestions</span>
+      </div>
+    </section>
+
+    <!-- Inline Validation / Info Alert -->
+    <div id="alertBanner" class="mb-6 hidden rounded-2xl border p-4 text-sm font-semibold shadow-sm" role="alert"></div>
+
+    <!-- Survey Form -->
+    <form id="teacherSurveyForm" novalidate class="space-y-6">
+
+      <!-- Optional Student Identification Card -->
+      <section class="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div class="flex-1">
+            <label for="studentName" class="mb-2 flex items-center justify-between text-sm font-bold text-[#1E2530]">
+              <span>Student Full Name</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-500">Optional</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="Enter your name (leave blank to stay anonymous)"
+              class="w-full rounded-2xl border border-slate-200 bg-[#FFFDFC] px-4 py-3 text-sm text-[#1E2530] placeholder-slate-400 transition focus:border-[#EB533F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#EB533F]/10"
+            />
+          </div>
+          <div class="sm:w-48">
+            <label for="respondentRole" class="mb-2 flex items-center justify-between text-sm font-bold text-[#1E2530]">
+              <span>I am a...</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-500">Optional</span>
+            </label>
+            <select
+              id="respondentRole"
+              name="respondentRole"
+              class="w-full rounded-2xl border border-slate-200 bg-[#FFFDFC] px-4 py-3 text-sm text-[#1E2530] transition focus:border-[#EB533F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#EB533F]/10"
+            >
+              <option value="Student">Student</option>
+              <option value="Parent">Parent</option>
+              <option value="Guardian">Guardian</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Sections & 25 Questions Container -->
+      <div id="sectionsContainer" class="space-y-7"></div>
+
+      <!-- Submit & Reset Bar -->
+      <div class="flex flex-col-reverse items-stretch justify-between gap-3 rounded-3xl border border-orange-100 bg-white p-4 shadow-md sm:flex-row sm:items-center sm:px-6 sm:py-5">
+        <button
+          type="button"
+          id="resetBtn"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-[#1E2530]"
+        >
+          <span>Reset Answers</span>
+        </button>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#EB533F] to-[#D63D29] px-8 py-3.5 text-base font-extrabold text-white shadow-lg shadow-[#EB533F]/30 transition hover:brightness-105 active:scale-[0.99]"
+        >
+          <span>Submit Evaluation</span>
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Thank You Confirmation View -->
+    <section id="thankYouView" class="animate-pop-in hidden rounded-[32px] border border-emerald-200 bg-white p-7 text-center shadow-xl sm:p-10">
+      <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white shadow-lg shadow-emerald-500/25">
+        <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <div class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FFF2F0] px-3.5 py-1 text-xs font-extrabold text-[#EB533F]">
+        <span>NOOR Institute</span>
+      </div>
+      <h2 class="font-display text-2xl font-extrabold text-[#1E2530] sm:text-3xl">
+        Thank You for Your Teacher Evaluation!
+      </h2>
+      <p class="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
+        We value your honest feedback. Your evaluation helps us support our teachers and continuously elevate your learning experience.
+      </p>
+
+      <!-- Evaluation Summary Card -->
+      <div id="resultBadgeBox" class="mx-auto mt-6 max-w-md rounded-2xl border border-orange-100 bg-[#FFF9F7] p-4"></div>
+
+      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+        <button
+          type="button"
+          id="submitAnotherBtn"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#EB533F] px-6 py-3.5 text-sm font-extrabold text-white shadow-md shadow-[#EB533F]/25 transition hover:bg-[#D63D29]"
+        >
+          <span>Submit Another Evaluation</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Brand Footer -->
+  <footer class="mt-8 pb-8 text-center text-xs font-medium text-slate-400">
+    Powered by <span class="font-bold text-[#1E2530]">NOOR Institute</span> • Teacher Evaluation &amp; Academic Quality
+  </footer>
+
+  <script>
+    const TEACHER_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwijizNrRhUmIfSWnnOHvDA7PH-66tgDNpbrJL0BF4PFXV2wMU8cb3M-Ah-7_ZggTLgBQ/exec';
+
+    const SURVEY_SECTIONS = [
+      {
+        id: 'sec1',
+        title: 'First: Basic Information',
+        subtitle: 'Identify the teacher you are evaluating',
+        questions: [
+          {
+            id: 'q1',
+            number: 1,
+            type: 'text',
+            tag: 'Teacher Name',
+            placeholder: 'Enter the full name of your teacher...',
+            text: 'Name of the teacher you study with'
+          }
+        ]
+      },
+      {
+        id: 'sec2',
+        title: "Second: Evaluation of the Teacher's Performance",
+        subtitle: 'Rate punctuality, clarity, interaction, follow-up, and classroom conduct',
+        questions: [
+          {
+            id: 'q2',
+            number: 2,
+            type: 'choice',
+            tag: 'Starting on Time',
+            text: "How satisfied are you with the teacher's commitment to starting the lesson on time?",
+            options: ['Fully committed', 'Good', 'Average', 'Not committed']
+          },
+          {
+            id: 'q3',
+            number: 3,
+            type: 'choice',
+            tag: 'Schedule Consistency',
+            text: "How satisfied are you with the teacher's consistency in lesson times and with not cancelling or postponing lessons repeatedly?",
+            options: ['Very satisfied', 'Satisfied', 'Neutral', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q4',
+            number: 4,
+            type: 'choice',
+            tag: 'Technical Quality',
+            text: 'How do you rate the quality of the technical side during the lesson (internet quality and sound clarity)?',
+            options: ['Excellent', 'Very good', 'Good', 'Acceptable', 'Poor']
+          },
+          {
+            id: 'q5',
+            number: 5,
+            type: 'choice',
+            tag: 'Explanation Clarity',
+            text: "How satisfied are you with the teacher's way of explaining and simplifying difficult information?",
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q6',
+            number: 6,
+            type: 'choice',
+            tag: 'Pace of Explanation',
+            text: 'How satisfied are you with how well the pace of explanation suits your level of understanding?',
+            options: ['Completely suitable', 'Largely suitable', 'Somewhat suitable', 'Not suitable']
+          },
+          {
+            id: 'q7',
+            number: 7,
+            type: 'choice',
+            tag: 'Attention & Participation',
+            text: "How satisfied are you with the teacher's ability to hold your attention and encourage you to take part and interact during the lesson?",
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q8',
+            number: 8,
+            type: 'choice',
+            tag: 'Interactive Tools',
+            text: "How satisfied are you with the teacher's use of a variety of interactive tools and methods during the explanation?",
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q9',
+            number: 9,
+            type: 'choice',
+            tag: 'Comfort Asking Questions',
+            text: 'How comfortable do you feel asking questions or asking about anything you did not understand?',
+            options: ['Very comfortable', 'Largely comfortable', 'Moderately comfortable', 'Not comfortable']
+          },
+          {
+            id: 'q10',
+            number: 10,
+            type: 'choice',
+            tag: 'Homework Follow-Up',
+            text: "How satisfied are you with the teacher's follow-up on your homework, pointing out your mistakes and helping you correct them?",
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q11',
+            number: 11,
+            type: 'choice',
+            tag: 'Patience & Composure',
+            text: "How do you rate the teacher's behaviour and the way they deal with you, in terms of patience and control of anger?",
+            options: ['Quick-tempered', 'A little nervous', 'Balanced', 'Forbearing', 'Very patient']
+          }
+        ]
+      },
+      {
+        id: 'sec3',
+        title: 'Third: Measuring Progress and Learning Outcomes',
+        subtitle: 'Assess your academic growth, tracking, and enjoyment in lessons',
+        questions: [
+          {
+            id: 'q12',
+            number: 12,
+            type: 'choice',
+            tag: 'Academic Progress',
+            text: 'How satisfied are you with the academic progress you make with the teacher?',
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q13',
+            number: 13,
+            type: 'choice',
+            tag: 'Level Follow-Up',
+            text: "How satisfied are you with the teacher's interest in following up your academic level and progress?",
+            options: ['Very satisfied', 'Satisfied', 'Average', 'Dissatisfied', 'Very dissatisfied']
+          },
+          {
+            id: 'q14',
+            number: 14,
+            type: 'choice',
+            tag: 'Lesson Enjoyment',
+            text: "How do you rate how much you enjoy attending this teacher's lessons?",
+            options: [
+              'I enjoy them very much',
+              'I enjoy them',
+              'My enjoyment is average',
+              "I don't enjoy them much",
+              "I don't enjoy them at all"
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec4',
+        title: 'Fourth: Loyalty and Overall Impression of the Teacher',
+        subtitle: 'Share your overall impression, continuity, and recommendation',
+        questions: [
+          {
+            id: 'q15',
+            number: 15,
+            type: 'choice',
+            tag: 'Overall Performance',
+            text: "What is your overall rating of the teacher's performance?",
+            options: ['Excellent', 'Very good', 'Good', 'Acceptable', 'Poor']
+          },
+          {
+            id: 'q16',
+            number: 16,
+            type: 'choice',
+            tag: 'Willingness to Continue',
+            text: 'How willing are you to continue with this teacher?',
+            options: [
+              'I would always want to continue with them',
+              'I will most likely continue with them for a long time',
+              'I could continue for a while, then re-evaluate',
+              'I do not want to continue with them'
+            ]
+          },
+          {
+            id: 'q17',
+            number: 17,
+            type: 'choice',
+            tag: 'Comparative Excellence',
+            text: 'Compared with previous teachers, or other teachers who teach someone you know, how outstanding is your current teacher?',
+            options: [
+              'They are the best, without question',
+              'Slightly better',
+              'Their level is similar',
+              'Slightly lower',
+              'Noticeably lower'
+            ]
+          },
+          {
+            id: 'q18',
+            number: 18,
+            type: 'choice',
+            tag: 'Recommendation Rate',
+            text: 'To what extent would you recommend this teacher to other students?',
+            options: ['100%', '75%', '50%', '25%', '0%']
+          }
+        ]
+      },
+      {
+        id: 'sec5',
+        title: 'Fifth: Evaluation of the Institution and the Learning Experience',
+        subtitle: 'Tell us how NOOR Institute supports your overall learning journey',
+        questions: [
+          {
+            id: 'q19',
+            number: 19,
+            type: 'choice',
+            tag: 'Institution Care',
+            text: 'To what extent do you feel the institution cares about giving you an outstanding learning experience?',
+            options: [
+              'To a very great extent',
+              'To a great extent',
+              'To a moderate extent',
+              'To a small extent',
+              "I don't feel that"
+            ]
+          },
+          {
+            id: 'q20',
+            number: 20,
+            type: 'choice',
+            tag: 'Institution Loyalty',
+            text: 'If you decided to change the teacher for any reason, how willing would you be to keep studying with the institution?',
+            options: [
+              'I would definitely continue with the institution',
+              'I would most likely continue',
+              'I would think about it and weigh the alternatives',
+              'I would most likely look for another institution',
+              'I would definitely leave the institution'
+            ]
+          },
+          {
+            id: 'q21',
+            number: 21,
+            type: 'choice',
+            tag: 'Renewal Likelihood',
+            text: 'How likely are you to renew your subscription or continue studying in the coming period?',
+            options: [
+              'I will definitely continue',
+              'I will most likely continue',
+              "I haven't decided yet",
+              'I will most likely not continue',
+              'I will definitely not continue'
+            ]
+          },
+          {
+            id: 'q22',
+            number: 22,
+            type: 'choice',
+            tag: 'Value for Time & Cost',
+            text: 'Do you feel that your current learning experience delivers the value you expect for the time and cost?',
+            options: [
+              'To a very great extent',
+              'To a great extent',
+              'To a moderate extent',
+              'To a small extent',
+              'Not at all'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sec6',
+        title: 'Sixth: Open Questions and Suggestions for Development',
+        subtitle: 'Your detailed thoughts help us celebrate strengths and improve faster',
+        questions: [
+          {
+            id: 'q23',
+            number: 23,
+            type: 'textarea',
+            tag: 'What You Like Most',
+            placeholder: 'Share what you appreciate most about this teacher...',
+            text: 'What do you like most about this teacher?'
+          },
+          {
+            id: 'q24',
+            number: 24,
+            type: 'textarea',
+            tag: 'Areas to Improve',
+            placeholder: 'Share anything you wish the teacher would improve in their performance...',
+            text: 'What is the thing you wish the teacher would improve in their performance?'
+          },
+          {
+            id: 'q25',
+            number: 25,
+            type: 'textarea',
+            tag: 'Learning Experience Notes',
+            placeholder: 'Any suggestions or notes for improving your learning experience with us...',
+            text: 'Do you have any suggestions or notes for improving your learning experience with us?'
+          }
+        ]
+      }
+    ];
+
+    const ALL_QUESTIONS = SURVEY_SECTIONS.flatMap((sec) => sec.questions);
+
+    const state = {
+      studentName: '',
+      respondentRole: 'Student',
+      answers: {}
+    };
+
+    const sectionsContainer = document.getElementById('sectionsContainer');
+    const topProgressBar = document.getElementById('topProgressBar');
+    const topProgressLabel = document.getElementById('topProgressLabel');
+    const topPercentBadge = document.getElementById('topPercentBadge');
+    const alertBanner = document.getElementById('alertBanner');
+    const teacherSurveyForm = document.getElementById('teacherSurveyForm');
+    const thankYouView = document.getElementById('thankYouView');
+    const resultBadgeBox = document.getElementById('resultBadgeBox');
+
+    function isAnswered(q) {
+      const val = state.answers[q.id];
+      if (q.type === 'choice') {
+        return typeof val === 'string' && val.length > 0;
+      }
+      return typeof val === 'string' && val.trim().length > 0;
+    }
+
+    function showAlert(msg, type = 'error') {
+      const styles = {
+        error: 'border-rose-200 bg-[#FFF2F0] text-[#D63D29]',
+        info: 'border-amber-200 bg-amber-50 text-amber-800'
+      };
+      alertBanner.className = `mb-6 rounded-2xl border p-4 text-sm font-semibold shadow-sm ${styles[type] || styles.info}`;
+      alertBanner.textContent = msg;
+      alertBanner.classList.remove('hidden');
+      alertBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideAlert() {
+      alertBanner.classList.add('hidden');
+    }
+
+    function updateProgress() {
+      const total = ALL_QUESTIONS.length;
+      const answered = ALL_QUESTIONS.filter((q) => isAnswered(q)).length;
+      const pct = Math.round((answered / total) * 100);
+
+      topProgressBar.style.width = `${pct}%`;
+      topProgressLabel.textContent = `${answered} / ${total} Answered`;
+      topPercentBadge.textContent = `${pct}%`;
+    }
+
+    function renderSurvey() {
+      sectionsContainer.innerHTML = '';
+
+      SURVEY_SECTIONS.forEach((sec) => {
+        const sectionBlock = document.createElement('div');
+        sectionBlock.className = 'space-y-4';
+
+        const headerHtml = `
+          <div class="rounded-2xl border border-[#EB533F]/15 bg-white/80 px-4 py-3.5 shadow-2xs sm:px-5">
+            <h2 class="font-display text-base font-extrabold text-[#1E2530] sm:text-lg">
+              ${sec.title}
+            </h2>
+            <p class="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
+              ${sec.subtitle}
+            </p>
+          </div>
+        `;
+        sectionBlock.insertAdjacentHTML('beforeend', headerHtml);
+
+        sec.questions.forEach((q) => {
+          const answered = isAnswered(q);
+          const currentVal = state.answers[q.id] || '';
+          const card = document.createElement('section');
+          card.id = `question-card-${q.id}`;
+          card.className = `rounded-3xl border bg-white p-5 shadow-sm transition sm:p-6 ${
+            answered ? 'border-[#EB533F]/30 shadow-orange-900/5' : 'border-slate-200/80'
+          }`;
+
+          let inputAreaHtml = '';
+
+          if (q.type === 'choice') {
+            const colsClass = q.options.length === 4 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+            const buttonsHtml = q.options.map((opt) => {
+              const selected = currentVal === opt;
+              const btnClass = selected
+                ? 'border-[#EB533F] bg-gradient-to-r from-[#EB533F] to-[#D63D29] text-white shadow-md shadow-[#EB533F]/25 ring-2 ring-[#EB533F]/20'
+                : 'border-slate-200 bg-[#FFFDFC] text-[#1E2530] hover:border-[#EB533F]/50 hover:bg-[#FFF2F0]/60';
+
+              return `
+                <button
+                  type="button"
+                  data-qid="${q.id}"
+                  data-option="${opt.replace(/"/g, '&quot;')}"
+                  aria-pressed="${selected}"
+                  class="option-btn flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-3 text-left text-xs font-bold sm:text-sm ${btnClass}"
+                >
+                  <span class="leading-snug">${opt}</span>
+                  <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                    selected ? 'bg-white/25 text-white' : 'bg-slate-100 text-transparent'
+                  } text-[11px] font-black">✓</span>
+                </button>
+              `;
+            }).join('');
+
+            inputAreaHtml = `
+              <div class="mt-4 grid gap-2.5 ${colsClass}" role="group" aria-label="${q.tag}">
+                ${buttonsHtml}
+              </div>
+            `;
+          } else if (q.type === 'text') {
+            const safeVal = String(currentVal).replace(/"/g, '&quot;');
+            inputAreaHtml = `
+              <div class="mt-4">
+                <input
+                  type="text"
+                  data-qid="${q.id}"
+                  value="${safeVal}"
+                  placeholder="${q.placeholder || 'Type your answer...'}"
+                  class="open-input w-full rounded-2xl border border-slate-200 bg-[#FFFDFC] px-4 py-3 text-sm text-[#1E2530] placeholder-slate-400 transition focus:border-[#EB533F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#EB533F]/10"
+                />
+              </div>
+            `;
+          } else {
+            const safeVal = String(currentVal)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+            inputAreaHtml = `
+              <div class="mt-4">
+                <textarea
+                  rows="3"
+                  data-qid="${q.id}"
+                  placeholder="${q.placeholder || 'Write your response...'}"
+                  class="open-input w-full rounded-2xl border border-slate-200 bg-[#FFFDFC] px-4 py-3 text-sm text-[#1E2530] placeholder-slate-400 transition focus:border-[#EB533F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#EB533F]/10"
+                >${safeVal}</textarea>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                answered ? 'bg-[#EB533F] text-white' : 'bg-[#FFF2F0] text-[#EB533F]'
+              } font-display text-xs font-extrabold transition">
+                ${q.number}
+              </span>
+              <div class="flex-1">
+                <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">
+                  ${q.tag}
+                </span>
+                <h3 class="mt-1.5 text-sm font-bold leading-relaxed text-[#1E2530] sm:text-base">
+                  ${q.text} <span class="text-[#EB533F]">*</span>
+                </h3>
+              </div>
+            </div>
+            ${inputAreaHtml}
+          `;
+
+          sectionBlock.appendChild(card);
+        });
+
+        sectionsContainer.appendChild(sectionBlock);
+      });
+
+      document.querySelectorAll('.option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-qid');
+          const opt = btn.getAttribute('data-option');
+          state.answers[qid] = opt;
+          hideAlert();
+          renderSurvey();
+          updateProgress();
+        });
+      });
+
+      document.querySelectorAll('.open-input').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const qid = el.getAttribute('data-qid');
+          state.answers[qid] = e.target.value;
+          const cardEl = document.getElementById(`question-card-${qid}`);
+          const badgeEl = cardEl ? cardEl.querySelector('span.font-display') : null;
+          const hasText = e.target.value.trim().length > 0;
+          if (cardEl) {
+            cardEl.classList.toggle('border-[#EB533F]/30', hasText);
+            cardEl.classList.toggle('shadow-orange-900/5', hasText);
+            cardEl.classList.toggle('border-slate-200/80', !hasText);
+          }
+          if (badgeEl) {
+            badgeEl.classList.toggle('bg-[#EB533F]', hasText);
+            badgeEl.classList.toggle('text-white', hasText);
+            badgeEl.classList.toggle('bg-[#FFF2F0]', !hasText);
+            badgeEl.classList.toggle('text-[#EB533F]', !hasText);
+          }
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    document.getElementById('studentName').addEventListener('input', (e) => {
+      state.studentName = e.target.value;
+    });
+
+    document.getElementById('respondentRole').addEventListener('change', (e) => {
+      state.respondentRole = e.target.value;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.studentName = '';
+      state.respondentRole = 'Student';
+      state.answers = {};
+      teacherSurveyForm.reset();
+      hideAlert();
+      renderSurvey();
+      showAlert('All answers have been cleared.', 'info');
+    });
+
+    teacherSurveyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const missingQ = ALL_QUESTIONS.find((q) => !isAnswered(q));
+      if (missingQ) {
+        const cardEl = document.getElementById(`question-card-${missingQ.id}`);
+        if (cardEl) {
+          cardEl.classList.add('ring-2', 'ring-[#EB533F]');
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => cardEl.classList.remove('ring-2', 'ring-[#EB533F]'), 2200);
+        }
+        showAlert(`Please answer Question ${missingQ.number} (${missingQ.tag}) before submitting.`);
+        return;
+      }
+
+      const teacherName = (state.answers.q1 || '').trim();
+      const payload = {
+        id: 'NOOR-TCH-' + Date.now().toString(36).toUpperCase(),
+        submittedAt: new Date().toLocaleString('en-US'),
+        studentName: state.studentName.trim() || 'Anonymous',
+        evaluatorRole: state.respondentRole,
+        teacherName: teacherName,
+        answers: { ...state.answers }
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('noor_teacher_evaluations_v1') || '[]');
+        existing.unshift(payload);
+        localStorage.setItem('noor_teacher_evaluations_v1', JSON.stringify(existing));
+      } catch (err) {
+        console.error(err);
+      }
+
+      if (TEACHER_SHEET_WEB_APP_URL) {
+        fetch(TEACHER_SHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch((err) => console.error(err));
+      }
+
+      resultBadgeBox.innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Evaluated Teacher</div>
+        <div class="font-display mt-1 text-2xl font-black text-[#EB533F]">${teacherName}</div>
+        <div class="mt-1 text-xs font-semibold text-slate-600">
+          Submitted by <strong class="text-[#1E2530]">${payload.studentName}</strong> (${payload.evaluatorRole}) • 25/25 Answered
+        </div>
+      `;
+
+      hideAlert();
+      teacherSurveyForm.classList.add('hidden');
+      thankYouView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('submitAnotherBtn').addEventListener('click', () => {
+      state.studentName = '';
+      state.respondentRole = 'Student';
+      state.answers = {};
+      teacherSurveyForm.reset();
+      thankYouView.classList.add('hidden');
+      teacherSurveyForm.classList.remove('hidden');
+      renderSurvey();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderSurvey();
+  </script>
+</body>
+</html>
