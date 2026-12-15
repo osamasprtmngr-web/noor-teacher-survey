@@ -277,19 +277,53 @@
   <script>
     const TEACHER_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwijizNrRhUmIfSWnnOHvDA7PH-66tgDNpbrJL0BF4PFXV2wMU8cb3M-Ah-7_ZggTLgBQ/exec';
 
+    const TEACHERS_LIST = [
+      'Abdallah Ebrahim',
+      'Ahmed Elsayed',
+      'Aya Elsharkawy',
+      'Doaa Adel',
+      'Doaa Mohamed',
+      'Ebtisam Etman',
+      'Eman Khaled',
+      'Eslam Adel',
+      'Eslam Muhammad',
+      'Fatima Ali',
+      'Fatima Ibrahim',
+      'Hend Khaled',
+      'Mahmoud Mohamed',
+      'Mahmoud Zohdy',
+      'Mohamed Gharieb',
+      'Mohamed Sameer',
+      'Mohamed Zaghloul',
+      'Nesma Nabil',
+      'Nourhan Yasser',
+      'Omnia Gamal',
+      'Raafat Motamed',
+      'Samir Mubarak',
+      'Sara Salama',
+      'Sara Sameh',
+      'Shaimaa Esam',
+      'Somaya Fathy',
+      'Somaya Saeed',
+      'Yasmeen Mohamed',
+      'Youssef Haytham',
+      'Zahraa Mostafa'
+    ];
+
     const SURVEY_SECTIONS = [
       {
         id: 'sec1',
         title: 'First: Basic Information',
-        subtitle: 'Identify the teacher you are evaluating',
+        subtitle: 'Select the teacher you are evaluating from the list',
         questions: [
           {
             id: 'q1',
             number: 1,
-            type: 'text',
+            type: 'teacher-select',
             tag: 'Teacher Name',
-            placeholder: 'Enter the full name of your teacher...',
-            text: 'Name of the teacher you study with'
+            placeholder: 'Search or select your teacher from the list...',
+            text: 'Name of the teacher you study with',
+            options: TEACHERS_LIST
           }
         ]
       },
@@ -568,7 +602,8 @@
     const state = {
       studentName: '',
       respondentRole: 'Student',
-      answers: {}
+      answers: {},
+      teacherSearch: ''
     };
 
     const sectionsContainer = document.getElementById('sectionsContainer');
@@ -582,7 +617,7 @@
 
     function isAnswered(q) {
       const val = state.answers[q.id];
-      if (q.type === 'choice') {
+      if (q.type === 'choice' || q.type === 'teacher-select') {
         return typeof val === 'string' && val.length > 0;
       }
       return typeof val === 'string' && val.trim().length > 0;
@@ -643,7 +678,67 @@
 
           let inputAreaHtml = '';
 
-          if (q.type === 'choice') {
+          if (q.type === 'teacher-select') {
+            const searchQuery = (state.teacherSearch || '').trim().toLowerCase();
+            const filteredTeachers = q.options.filter((name) =>
+              name.toLowerCase().includes(searchQuery)
+            );
+            const safeSearch = String(state.teacherSearch || '').replace(/"/g, '&quot;');
+
+            const teacherItemsHtml = filteredTeachers.length > 0
+              ? filteredTeachers.map((teacher) => {
+                  const isSelected = currentVal === teacher;
+                  return `
+                    <button
+                      type="button"
+                      data-teacher="${teacher.replace(/"/g, '&quot;')}"
+                      class="teacher-option-btn flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-bold transition ${
+                        isSelected
+                          ? 'bg-[#EB533F] text-white shadow-sm'
+                          : 'text-[#1E2530] hover:bg-[#FFF2F0] hover:text-[#EB533F]'
+                      }"
+                    >
+                      <span>${teacher}</span>
+                      <span class="text-xs font-black ${isSelected ? 'text-white' : 'text-transparent'}">✓</span>
+                    </button>
+                  `;
+                }).join('')
+              : `<div class="px-4 py-3 text-center text-xs font-semibold text-slate-400">No matching teacher found</div>`;
+
+            inputAreaHtml = `
+              <div class="mt-4 space-y-3">
+                ${
+                  currentVal
+                    ? `<div class="flex items-center justify-between rounded-2xl border border-[#EB533F]/30 bg-[#FFF2F0] px-4 py-2.5">
+                        <div class="text-xs font-semibold text-slate-600">
+                          Selected Teacher: <strong class="text-sm font-extrabold text-[#EB533F]">${currentVal}</strong>
+                        </div>
+                        <button type="button" id="clearTeacherBtn" class="rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs hover:text-[#EB533F]">
+                          Change
+                        </button>
+                      </div>`
+                    : ''
+                }
+                <div class="relative">
+                  <input
+                    type="text"
+                    id="teacherFilterInput"
+                    value="${safeSearch}"
+                    placeholder="${q.placeholder}"
+                    autocomplete="off"
+                    class="w-full rounded-2xl border border-slate-200 bg-[#FFFDFC] py-3 pl-10 pr-4 text-sm text-[#1E2530] placeholder-slate-400 transition focus:border-[#EB533F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#EB533F]/10"
+                  />
+                  <svg class="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </div>
+                <div id="teacherDropdownList" class="max-h-56 space-y-1 overflow-y-auto rounded-2xl border border-slate-200/90 bg-[#FFFDFC] p-2">
+                  ${teacherItemsHtml}
+                </div>
+              </div>
+            `;
+          } else if (q.type === 'choice') {
             const colsClass = q.options.length === 4 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
             const buttonsHtml = q.options.map((opt) => {
               const selected = currentVal === opt;
@@ -727,6 +822,65 @@
         sectionsContainer.appendChild(sectionBlock);
       });
 
+      // Bind searchable teacher filter events
+      const teacherFilterInput = document.getElementById('teacherFilterInput');
+      if (teacherFilterInput) {
+        teacherFilterInput.addEventListener('input', (e) => {
+          state.teacherSearch = e.target.value;
+          const listEl = document.getElementById('teacherDropdownList');
+          if (!listEl) return;
+          const query = state.teacherSearch.trim().toLowerCase();
+          const matches = TEACHERS_LIST.filter((name) => name.toLowerCase().includes(query));
+          const selectedTeacher = state.answers.q1 || '';
+          listEl.innerHTML = matches.length > 0
+            ? matches.map((teacher) => {
+                const isSelected = selectedTeacher === teacher;
+                return `
+                  <button
+                    type="button"
+                    data-teacher="${teacher.replace(/"/g, '&quot;')}"
+                    class="teacher-option-btn flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-bold transition ${
+                      isSelected
+                        ? 'bg-[#EB533F] text-white shadow-sm'
+                        : 'text-[#1E2530] hover:bg-[#FFF2F0] hover:text-[#EB533F]'
+                    }"
+                  >
+                    <span>${teacher}</span>
+                    <span class="text-xs font-black ${isSelected ? 'text-white' : 'text-transparent'}">✓</span>
+                  </button>
+                `;
+              }).join('')
+            : `<div class="px-4 py-3 text-center text-xs font-semibold text-slate-400">No matching teacher found</div>`;
+
+          bindTeacherOptionButtons();
+        });
+      }
+
+      const clearTeacherBtn = document.getElementById('clearTeacherBtn');
+      if (clearTeacherBtn) {
+        clearTeacherBtn.addEventListener('click', () => {
+          delete state.answers.q1;
+          state.teacherSearch = '';
+          renderSurvey();
+          updateProgress();
+        });
+      }
+
+      function bindTeacherOptionButtons() {
+        document.querySelectorAll('.teacher-option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const selectedName = btn.getAttribute('data-teacher');
+            state.answers.q1 = selectedName;
+            state.teacherSearch = '';
+            hideAlert();
+            renderSurvey();
+            updateProgress();
+          });
+        });
+      }
+
+      bindTeacherOptionButtons();
+
       document.querySelectorAll('.option-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const qid = btn.getAttribute('data-qid');
@@ -775,6 +929,7 @@
       state.studentName = '';
       state.respondentRole = 'Student';
       state.answers = {};
+      state.teacherSearch = '';
       teacherSurveyForm.reset();
       hideAlert();
       renderSurvey();
@@ -841,6 +996,7 @@
       state.studentName = '';
       state.respondentRole = 'Student';
       state.answers = {};
+      state.teacherSearch = '';
       teacherSurveyForm.reset();
       thankYouView.classList.add('hidden');
       teacherSurveyForm.classList.remove('hidden');
